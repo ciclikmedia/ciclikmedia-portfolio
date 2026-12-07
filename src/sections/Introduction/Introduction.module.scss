@@ -1,0 +1,170 @@
+
+@use "@/styles/tokens/colors" as *;
+@use "@/styles/tokens/typography" as *;
+
+/* ==========================================================
+   INTRODUCTION
+   ========================================================== */
+
+.introduction {
+  padding: 220px 0;
+}
+
+/* ==========================================================
+   GRID
+   ========================================================== */
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+/* ==========================================================
+   HEADER
+   ========================================================== */
+
+.header {
+  .eyebrow {
+    display: block;
+
+    margin-bottom: 74px;
+
+    font-size: $text-small;
+    font-weight: 500;
+
+    line-height: 100%;
+    letter-spacing: 0.12em;
+
+    text-transform: uppercase;
+    color: $color-text-muted;
+  }
+
+  h2 {
+    margin-bottom: 32px;
+
+    font-size: 5rem;
+    font-weight: 700;
+
+    line-height: 95%;
+    letter-spacing: -0.04em;
+
+    color: $color-text;
+  }
+}
+
+.disciplines {
+  display: block;
+
+  font-size: $text-small;
+  font-weight: 500;
+
+  line-height: 140%;
+  letter-spacing: 0.04em;
+
+  color: $color-text-secondary;
+}
+
+/* ==========================================================
+   CONTENT
+   ========================================================== */
+
+.content {
+  padding-top: 120px;
+
+  p {
+    max-width: 560px;
+
+    margin-bottom: 32px;
+
+    font-size: $text-body-lg;
+    font-weight: 300;
+
+    line-height: 160%;
+    letter-spacing: 0;
+
+    color: $color-text-secondary;
+  }
+}
+
+/* ==========================================================
+   SIGNATURE
+   ========================================================== */
+
+.signature {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  margin-top: 64px;
+
+  span:first-child {
+    font-size: $text-body;
+    font-weight: 600;
+
+    color: $color-text;
+  }
+
+  span:last-child {
+    font-size: $text-small;
+    font-weight: 400;
+
+    letter-spacing: 0.04em;
+
+    color: $color-text-muted;
+  }
+}
+
+/* ==========================================================
+   RESPONSIVE
+   ========================================================== */
+
+@media (max-width: 1024px) {
+  .grid {
+    gap: 48px;
+  }
+
+  .header {
+    h2 {
+      font-size: 4rem;
+    }
+  }
+
+  .content {
+    padding-top: 100px;
+  }
+}
+
+@media (max-width: 768px) {
+  .introduction {
+    padding: 140px 0;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+
+  .header {
+    .eyebrow {
+      margin-bottom: 40px;
+    }
+
+    h2 {
+      font-size: 3.2rem;
+    }
+  }
+
+  .content {
+    padding-top: 0;
+
+    p {
+      font-size: $text-body;
+    }
+  }
+
+  .signature {
+    margin-top: 48px;
+  }
+}

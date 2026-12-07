@@ -64,6 +64,12 @@ export default function Header() {
 
       const currentScroll = window.scrollY;
       const difference = currentScroll - previousScroll;
+      // Mantener el header visible durante la intro del Hero
+if (isHome && ScrollTrigger.getById("hero-intro")?.isActive) {
+  applyHeaderPosition(0);
+  previousScroll = currentScroll;
+  return;
+}
 
       if (Math.abs(difference) > window.innerHeight) {
         previousScroll = currentScroll;
@@ -142,7 +148,7 @@ export default function Header() {
       pointerEvents: "auto",
       duration: 0.8,
       ease: "power3.out",
-      delay: isHome ? 0.2 : 0.5,
+      delay: isHome || pathname === "/work" || pathname === "/about" ? 0.2 : 0.5,
 
       onComplete: () => {
         currentY = 0;
@@ -265,7 +271,12 @@ export default function Header() {
   }, [pathname]);
 
   return (
-    <header ref={headerRef} id="site-header" className={styles.header}>
+   <header
+  ref={headerRef}
+  id="site-header"
+  className={styles.header}
+  data-home={isHome || pathname === "/work" || pathname === "/about" ? "true" : undefined}
+>
       {/* Capa de noise integrada en los 110px del header */}
       <div className={styles.headerNoise} aria-hidden="true" />
 

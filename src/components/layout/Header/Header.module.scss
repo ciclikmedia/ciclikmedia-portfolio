@@ -18,6 +18,9 @@
 .header[data-blur="true"] {
   background-color: var(--header-bg, #{$color-background});
 }
+.header[data-home="true"] {
+  background-color: var(--header-bg, #{$color-background});
+}
 
 
 /* Capa de noise recortada a los 110px del header */
@@ -45,7 +48,8 @@
   }
 }
 
-.header[data-blur="true"] .headerNoise {
+.header[data-blur="true"] .headerNoise,
+.header[data-home="true"] .headerNoise {
   opacity: 1;
 }
 

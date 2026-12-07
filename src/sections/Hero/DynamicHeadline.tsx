@@ -107,12 +107,15 @@ export default function DynamicHeadline() {
 
         ease: 'none',
 
-        scrollTrigger: {
-          trigger: document.documentElement,
-          start: 'top top',
-          end: '+=600',
-          scrub: true,
-        },
+       scrollTrigger: {
+  trigger: '#hero',
+  start: () => {
+    const introTrigger = ScrollTrigger.getById('hero-intro');
+    return introTrigger ? introTrigger.end : 'top top';
+  },
+  end: '+=600',
+  scrub: true,
+},
       });
       
       ScrollTrigger.refresh();

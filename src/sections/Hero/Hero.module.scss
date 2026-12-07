@@ -9,9 +9,8 @@
 
 .hero {
   position: relative;
-
+  height: 100vh;
   min-height: 100vh;
-
   overflow: visible;
 }
 
@@ -318,9 +317,10 @@
     1.5rem
   );
 
-  line-height: 1.55;
+  line-height: 1.2;
 
   letter-spacing: -0.015em;
+  font-weight: 500;
 }
 
 .title,
@@ -333,3 +333,70 @@
 }
 
 
+@media (max-width: 768px) {
+  .intro {
+    max-width: 100%;
+  }
+
+  .eyebrow {
+    margin-bottom: 20px;
+  }
+
+  .description {
+    margin-top: 24px;
+  }
+
+  .services {
+    margin-top: 22px;
+  }
+
+  .location {
+    margin-top: 24px;
+  }
+}
+
+.content {
+  display: block;
+}
+
+.mainContent {
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.intro {
+  width: 100%;
+  max-width: 440px;
+
+  margin-left: auto;
+  padding: 10vh 0;
+}
+
+@media (max-width: 768px) {
+  .content {
+    grid-template-columns: 1fr;
+    gap: 64px;
+  }
+
+ .intro {
+    max-width: 100%;
+    justify-self: start;
+    transform: none;
+  }
+}
+
+
+.intro {
+  position: absolute;
+  top: 0;
+  right: 5%;
+  z-index: 15;
+
+  width: 100%;
+  max-width: 440px;
+
+  pointer-events: none;
+}

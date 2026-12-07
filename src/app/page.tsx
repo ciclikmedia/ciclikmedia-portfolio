@@ -1,4 +1,5 @@
 import Hero from "@/sections/Hero/Hero";
+import Introduction from "@/sections/Introduction/Introduction";
 import SelectedWork from "@/sections/Work/SelectedWork";
 import SelectedBrands from "@/sections/Clients/SelectedBrands";
 import About from "@/sections/About/About";
@@ -13,9 +14,13 @@ export default function HomePage() {
       <FloatingSymbol />
 
       <Hero />
-      <SelectedWork />
+       
+       <SelectedWork />
+      
       <SelectedBrands />
+      <Introduction />
       <About />
+      
       <Contact />
     </main>
   );

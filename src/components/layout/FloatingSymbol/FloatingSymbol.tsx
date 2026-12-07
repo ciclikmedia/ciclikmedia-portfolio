@@ -28,14 +28,16 @@ export default function FloatingSymbol() {
     if (!symbolInner) return;
 
     const intro = gsap.timeline({
-  delay: 0.2,
+  delay: 1,
 
   onStart: () => {
-    document.body.style.pointerEvents = "none";
+  gsap.set(symbol, { visibility: "visible" });
 
-    window.dispatchEvent(new Event("lenis:stop"));
-    window.dispatchEvent(new Event("cursor:hide"));
-  },
+  document.body.style.pointerEvents = "none";
+
+  window.dispatchEvent(new Event("lenis:stop"));
+  window.dispatchEvent(new Event("cursor:hide"));
+},
 });
 
     intro

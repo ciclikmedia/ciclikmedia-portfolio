@@ -38,13 +38,14 @@ export default function HeroDescription() {
       ease: 'none',
 
       scrollTrigger: {
-        trigger: document.documentElement,
-
-        start: 'top top',
-        end: '+=600',
-
-        scrub: true,
-      },
+  trigger: '#hero',
+  start: () => {
+    const introTrigger = ScrollTrigger.getById('hero-intro');
+    return introTrigger ? introTrigger.end : 'top top';
+  },
+  end: '+=600',
+  scrub: true,
+},
     });
     
     ScrollTrigger.refresh();
@@ -61,11 +62,7 @@ export default function HeroDescription() {
         ref={descriptionRef}
         className={styles.heroDescription}
       >
-        Frontend development
-        <br />
-        UX/UI systems and creative motion
-        <br />
-        for modern digital products.
+       Independent <br />Product Designer <br /> Front-End Developer<br /> UX/UI <br />
       </p>
     </div>
   );
