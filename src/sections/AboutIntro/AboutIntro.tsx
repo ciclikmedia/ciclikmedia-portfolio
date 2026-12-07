@@ -90,20 +90,20 @@ export default function AboutIntro() {
        */
 
       gsap.set(profile, {
-        opacity: 0,
-        y: 25,
-      });
+  opacity: 0,
+  x: 65,
+});
 
-      gsap.set(bio, {
-        opacity: 0,
-        y: 15,
-      });
+gsap.set(bio, {
+  opacity: 0,
+  x: 35,
+});
 
-      gsap.set(photo, {
-        opacity: 0,
-        y: 20,
-        scale: 0.98,
-      });
+gsap.set(photo, {
+  opacity: 1,
+  scale: 1.08,
+  clipPath: "inset(0 100% 0 0)",
+});
 
       /*
        * ======================================================
@@ -201,56 +201,56 @@ const profileIntro = gsap.timeline({
   paused: true,
 });
 
+// 1. FOTO: revelado horizontal
+profileIntro.to(photo, {
+  clipPath: "inset(0 0% 0 0)",
+  scale: 1,
+  duration: 1.4,
+  ease: "power4.inOut",
+});
+
+// 2. ARRANCAN LAS DISCIPLINAS
+profileIntro.call(() => {
+  disciplinesLoop.play();
+});
+
+// 3. NOMBRE
 profileIntro.to(
   profile,
   {
     opacity: 1,
-    y: 0,
-    duration: 0.65,
+    x: 0,
+    duration: 1,
     ease: "power3.out",
-  }
+  },
+  "-=0.85"
 );
 
+// 4. DESCRIPCIÓN
 profileIntro.to(
   bio,
   {
     opacity: 1,
-    y: 0,
-    duration: 0.5,
+    x: 0,
+    duration: 0.8,
     ease: "power3.out",
   },
-  "-=0.4"
+  "-=0.55"
 );
 
-profileIntro.to(
-  photo,
-  {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    duration: 0.7,
-    ease: "power3.out",
+// 5. MOSTRAR CURSOR
+profileIntro.call(() => {
+  const { x, y } = getCursorPosition();
 
-    onComplete: () => {
-      const { x, y } = getCursorPosition();
-
-      window.dispatchEvent(
-        new CustomEvent("cursor:show", {
-          detail: {
-            x:
-              x ||
-              window.innerWidth / 2,
-
-            y:
-              y ||
-              window.innerHeight / 2,
-          },
-        })
-      );
-    },
-  },
-  "-=0.45"
-);
+  window.dispatchEvent(
+    new CustomEvent("cursor:show", {
+      detail: {
+        x: x || window.innerWidth / 2,
+        y: y || window.innerHeight / 2,
+      },
+    })
+  );
+});
 
 const photoExit = gsap.to(photo, {
   yPercent: -20,
@@ -761,8 +761,6 @@ for (
 
 const startIntro = () => {
   profileIntro.play();
-
-  disciplinesLoop.play();
 };
 
 window.addEventListener(
@@ -808,7 +806,7 @@ return () => {
         className={styles.photo}
       >
         <img
-          src="/images/about/IMG_6535_Original.PNG"
+          src="/images/about/retrato_david_bn_4k.webp" 
           alt="David Murillo"
           draggable={false}
         />

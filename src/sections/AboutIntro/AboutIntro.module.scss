@@ -1,6 +1,6 @@
+
 @use "@/styles/tokens/colors" as *;
 @use "@/styles/tokens/typography" as *;
-
 
 /* ==========================================================
    INTRO
@@ -8,15 +8,11 @@
 
 .intro {
   min-height: 100svh;
-
   display: flex;
   align-items: center;
-
   padding: 0 0 80px;
-
-  overflow: visible;
+  overflow: hidden;
 }
-
 
 /* ==========================================================
    STAGE
@@ -24,16 +20,12 @@
 
 .stage {
   position: relative;
-
   width: 100%;
   min-height: 100svh;
-
   display: flex;
   align-items: center;
-
-  overflow: visible;
+  overflow: hidden;
 }
-
 
 /* ==========================================================
    DISCIPLINES
@@ -41,163 +33,202 @@
 
 .disciplines {
   position: absolute;
-
   inset: 0;
-
   z-index: 1;
-
   width: 100%;
   height: 100%;
-
   pointer-events: none;
-
-  overflow: visible;
-
-  opacity: .5;
+  overflow: hidden;
+  opacity: 1;
 }
-
 
 .discipline {
   position: absolute;
-
   left: 0;
-
   width: max-content;
+  font-size: clamp(34px, 4vw, 68px);
+  opacity: 0;
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+  will-change: transform, opacity, color;
+}
 
- font-size: clamp(
-    34px,
-    4vw,
-    68px
-  );
+/* ==========================================================
+   PHOTO — LEFT
+   ========================================================== */
+
+
+.photo {
+  position: absolute;
+  top: 100px;
+  left: 0;
+  z-index: 0;
+
+  width: 48%;
+ height: calc(100svh - 100px);
+  overflow: hidden;
 
   opacity: 0;
+  will-change: transform, opacity, clip-path;
+  pointer-events: none;
+}
 
-  font-weight: 700;
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 
-  line-height: 0.9;
+  background:
+    linear-gradient(
+      to right,
+      transparent 55%,
+      rgba(30, 30, 42, 0.45) 82%,
+      #1e1e2a 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(30, 30, 42, 0.12),
+      transparent 18%,
+      transparent 82%,
+      rgba(30, 30, 42, 0.25)
+    );
+}
 
-  letter-spacing: -0.055em;
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
 
-  white-space: nowrap;
+  object-fit: contain;
+  object-position: center center;
 
-  will-change:
-    transform,
-    opacity,
-    color;
+  filter: grayscale(100%) contrast(0.94) brightness(0.88);
+  opacity: 0.86;
+
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 
 /* ==========================================================
-   PROFILE
+   PROFILE — RIGHT
    ========================================================== */
 
 .profile {
   position: relative;
-
   z-index: 2;
 
   width: 100%;
 
-  display: grid;
-
-  grid-template-columns:
-    minmax(0, 1fr)
-    minmax(280px, 0.55fr);
-
-  gap: 70px;
-
+  display: flex;
+  justify-content: flex-end;
   align-items: center;
 }
 
-
-/* ==========================================================
-   PROFILE TEXT
-   ========================================================== */
-
 .profileText {
-  max-width: 720px;
+  width: 48%;
+  max-width: 620px;
+  padding-left: 40px;
 }
 
+/* ==========================================================
+   NAME
+   ========================================================== */
 
 .name {
   margin-bottom: 24px;
 
-  font-size: clamp(
-    48px,
-    5.5vw,
-    88px
-  );
-
-  opacity: 0;
-
+  font-size: clamp(48px, 5.5vw, 88px);
   font-weight: 700;
-
   line-height: 0.92;
-
   letter-spacing: -0.055em;
 
-  will-change:
-    transform,
-    opacity;
+  opacity: 0;
+  will-change: transform, opacity;
 }
-
-
-.bio {
-  max-width: 430px;
-
-  letter-spacing: 0;
-    max-width: 420px;
-    font-size: 1.25rem;
-    font-weight: 400;
-    line-height: 140%;
-
-  opacity: 0; 
-
-  will-change:
-    transform,
-    opacity;
-}
-
 
 /* ==========================================================
-   PHOTO
+   BIO
    ========================================================== */
 
-.photo {
-  position: absolute;
+.bio {
+  max-width: 420px;
 
-  top: 0;
-  left: calc(50% - 50vw);
-
-  z-index: 0;
-
-  width: 100vw;
-  max-width: none;
-
-  height: 120vh;
-
-  overflow: hidden;
+  letter-spacing: 0;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 140%;
 
   opacity: 0;
-
   will-change: transform, opacity;
-
-  pointer-events: none;
 }
 
+/* ==========================================================
+   TABLET
+   ========================================================== */
 
-.photo img {
-  display: block;
+@media (max-width: 900px) {
+  .photo {
+    width: 45%;
+  }
 
-  width: 100%;
-  filter: grayscale(100%) contrast(1.08);
-  height: 100%;
+  .profileText {
+    width: 55%;
+    padding-left: 30px;
+  }
 
-  object-fit: cover;
+  .name {
+    font-size: clamp(42px, 6vw, 64px);
+  }
+}
 
-  user-select: none;
+/* ==========================================================
+   MOBILE
+   ========================================================== */
 
-  -webkit-user-drag: none;
+@media (max-width: 640px) {
+  .intro {
+    padding: 100px 0 60px;
+    overflow: hidden;
+  }
 
-  opacity: .1;
+  .stage {
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 35px;
+  }
+
+  .photo {
+    position: relative;
+    top: auto;
+    left: auto;
+
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    max-height: 65svh;
+  }
+
+  .profile {
+    width: 100%;
+  }
+
+  .profileText {
+    width: 100%;
+    max-width: none;
+    padding-left: 0;
+  }
+
+  .name {
+    font-size: clamp(44px, 12vw, 64px);
+  }
+
+  .bio {
+    font-size: 1.1rem;
+  }
 }
