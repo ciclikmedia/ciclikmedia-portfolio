@@ -46,22 +46,63 @@ export default function CliniemProject({ project }: Props) {
       ================================= */}
 
       {project.modules.some((module) => module.type === "overview") && (
-        <ProjectSection bodyTheme="beige">
+        
+<ProjectSection bodyTheme="beige">
+  <ProjectOverview
+    client={project.client}
+    title="Cliniem: una experiencia digital integral para transformar la comunicación con los pacientes."
+    website="https://cliniem.com"
+    services={[
+      "UX/UI Design",
+      "Frontend Development",
+      "Motion",
+      "AI & Automation",
+    ]}
+    sections={[
+      {
+        title: "RESUMEN",
+        paragraphs: [
+          "Cliniem necesitaba evolucionar su presencia digital para reflejar mejor su identidad, sus servicios y la calidad de la experiencia que ofrece a sus pacientes. El proyecto aborda esa transformación desde una perspectiva integral, combinando diseño de experiencia, dirección visual, desarrollo web y nuevas soluciones de comunicación.",
+          "El objetivo no era únicamente renovar una página web, sino construir un entorno digital coherente, reconocible y fácil de utilizar. Una experiencia capaz de presentar la propuesta de la clínica con claridad y facilitar el acceso a la información.",
+          "La intervención reúne distintas disciplinas: UX/UI Design, desarrollo frontend, motion design y automatización mediante inteligencia artificial. Todas ellas trabajan de forma coordinada para construir una experiencia digital consistente.",
+        ],
+      },
+      {
+        title: "ENFOQUE",
+        paragraphs: [
+          "El punto de partida fue entender las necesidades de comunicación de la clínica y la relación que los pacientes mantienen con sus servicios. La estructura y la jerarquía de contenidos debían ayudar a encontrar la información relevante sin añadir complejidad al recorrido.",
+          "La dirección visual busca trasladar una imagen profesional y contemporánea, cuidando especialmente la tipografía, el ritmo de lectura, el uso del espacio y la coherencia entre las distintas secciones.",
+          "La experiencia se plantea desde una perspectiva responsive y accesible, teniendo en cuenta los diferentes dispositivos y contextos desde los que los pacientes pueden consultar la información.",
+        ],
+      },
+      {
+        title: "DISEÑO Y EXPERIENCIA",
+        paragraphs: [
+          "La interfaz se construye a partir de una jerarquía visual clara y de una composición pensada para dar protagonismo al contenido. Cada sección tiene una función concreta dentro del recorrido y contribuye a explicar los servicios de la clínica.",
+          "El movimiento se incorpora como parte del lenguaje visual. Las transiciones y animaciones acompañan la navegación y aportan dinamismo sin interferir en la lectura ni en la comprensión de la información.",
+          "El resultado busca equilibrar identidad, claridad y funcionalidad: una experiencia visual cuidada que mantiene el foco en las necesidades de los pacientes.",
+        ],
+      },
+      {
+        title: "DESARROLLO",
+        paragraphs: [
+          "La implementación combina Next.js, TypeScript, SCSS Modules y GSAP para construir una experiencia frontend modular, responsive y preparada para evolucionar.",
+          "La arquitectura permite organizar los contenidos y las distintas secciones del proyecto, manteniendo separados los elementos de presentación y la lógica de cada experiencia.",
+          "El trabajo de frontend presta especial atención al comportamiento del scroll, las transiciones entre secciones, la adaptación a distintos tamaños de pantalla y el rendimiento de las animaciones.",
+        ],
+      },
+      {
+        title: "AI & AUTOMATION",
+        paragraphs: [
+          "La transformación digital también incorpora automatización en la comunicación con los pacientes. En este ámbito se ha trabajado en la integración de un agente conversacional para WhatsApp Business, conectado con Respond.io y OpenAI.",
+          "El agente Emi está planteado como parte del equipo de atención al paciente de Cliniem. Su función es ofrecer información, orientar las consultas y recoger los datos necesarios para gestionar solicitudes de cita, respetando los límites de su función y sin sustituir al personal sanitario.",
+          "También se ha desarrollado una herramienta de conversión de archivos CSV para adaptar los datos exportados desde ClinicCloud al formato requerido por Respond.io, automatizando tareas de preparación y limpieza de datos.",
+        ],
+      },
+    ]}
+  />
+</ProjectSection>
 
-          <ProjectChapter
-            number="01"
-            title="Overview"
-          />
-
-          <ProjectOverview
-            overview={project.overview}
-            client={project.client}
-            year={project.year}
-            role={project.role}
-            services={project.services}
-          />
-
-        </ProjectSection>
       )}
 
 
