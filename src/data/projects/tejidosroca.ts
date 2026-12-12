@@ -31,7 +31,7 @@ export const tejidosroca: Project = {
   heroImage: "/images/projects/roca/rocaPortada.webp",
 
   overview:
-    "A digital experience developed through custom frontend development and motion design.",
+    "A digital experience brought to life through front-end development, motion design.",
 
   technologies: [],
 

@@ -26,6 +26,7 @@ export default function Logo({
       <img
         className={styles.wordmark}
         src="/logos/ciclikmedia-wordmark.svg"
+        /*src="/logos/ciclikmedia-wordmark-r.svg"*/
         alt="Ciclikmedia"
         width={273}
         height={44}

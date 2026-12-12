@@ -1,70 +1,38 @@
-.logo {
-  position: relative;
 
+.logo {
+  --wordmark-width: clamp(229.39px, 11.55vw, 357px);
+
+  position: relative;
   display: inline-flex;
 
-  padding-right: calc(
-    clamp(
-      218.47px,
-      11vw,
-      340px
-    ) * 0.18
-  );
+  padding-right: calc(var(--wordmark-width) * 0.18);
 }
 
 .wordmark {
   display: block;
-
-  width: clamp(
-    218.47px,
-    11vw,
-    340px
-  );
-
+  width: var(--wordmark-width);
   height: auto;
 }
 
 .symbol {
   position: absolute;
 
-  left: calc(
-    clamp(
-      218.47px,
-      11vw,
-      340px
-    ) + (
-      clamp(
-        218.47px,
-        11vw,
-        340px
-      ) * 0.0476
-    )
-  );
+  left: calc(var(--wordmark-width) * 1.0476);
+  bottom: calc(var(--wordmark-width) * 0.0805);
 
-  bottom: calc(
-    clamp(
-      218.47px,
-      11vw,
-      340px
-    ) * 0.0805
-  );
-
-  width: calc(
-    clamp(
-      218.47px,
-      11vw,
-      340px
-    ) * 0.1136
-  );
-
+  width: calc(var(--wordmark-width) * 0.1136);
   height: auto;
-  
 }
 
 .logo img {
   -webkit-user-drag: none;
   -webkit-user-select: none;
   user-select: none;
-
   pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .logo {
+    --wordmark-width: 200px;
+  }
 }

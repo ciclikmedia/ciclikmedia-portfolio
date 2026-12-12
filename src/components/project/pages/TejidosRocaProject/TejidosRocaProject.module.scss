@@ -1,0 +1,254 @@
+
+/* ========================================
+   02 — VISUAL EXPERIENCE
+======================================== */
+
+.redesign {
+  width: 100%;
+}
+
+.redesignGrid {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 6rem;
+  align-items: start;
+}
+
+.redesignText {
+  min-width: 0;
+}
+
+.redesignVideo {
+  min-width: 0;
+  width: 100%;
+}
+
+/* RESPONSIVE */
+
+@media screen and (max-width: 1200px) {
+  .redesignGrid {
+    flex-direction: column-reverse;
+    gap: 2rem;
+  }
+
+  .redesignText,
+  .redesignVideo {
+    width: 100%;
+    flex: none;
+  }
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media screen and (max-width: 767px) {
+  .redesignGrid {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .redesignText,
+  .redesignVideo {
+    width: 100%;
+    flex: none;
+  }
+}
+
+
+
+
+/* ========================================
+   03 — MOTION & INTERACTION
+======================================== */
+
+.motion {
+  width: 100%;
+}
+
+.motionHeader {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 6rem;
+  align-items: start;
+  margin-bottom: 5rem;
+}
+
+.motionIntro {
+  min-width: 0;
+}
+
+.motionDescription {
+  max-width: 600px;
+
+  h2 {
+    margin: 0 0 1.5rem;
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    line-height: 0.95;
+    font-weight: 500;
+    letter-spacing: -0.055em;
+  }
+}
+
+.motionVideo {
+  width: 100%;
+  min-width: 0;
+}
+
+.motionCaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.2rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(20, 20, 20, 0.2);
+
+  span {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}
+
+/* RESPONSIVE */
+
+@media screen and (max-width: 767px) {
+  .motionHeader {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .motionCaption {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+}
+
+
+
+
+/* ========================================
+   03 — MOTION & INTERACTIONS
+======================================== */
+
+.motion {
+  width: 100%;
+}
+
+.motionHeader {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 10%;
+  align-items: start;
+  margin-bottom: 110px;
+}
+
+.motionIntro {
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+  min-width: 0;
+}
+
+.motionHeading {
+  max-width: 700px;
+
+  h2 {
+    margin: 0 0 30px;
+    font-size: clamp(42px, 5.5vw, 82px);
+    line-height: 0.98;
+    font-weight: 500;
+    letter-spacing: -0.055em;
+  }
+
+  p {
+    max-width: 540px;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.8;
+    opacity: 0.65;
+  }
+}
+
+.motionGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 9rem;
+}
+
+.motionItem {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  gap: 6rem;
+  align-items: center;
+}
+
+.motionItem:nth-child(even) {
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+
+  .motionMedia {
+    order: 2;
+  }
+}
+
+.motionMedia {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.motionContent {
+  min-width: 0;
+
+  h3 {
+    margin: 1.2rem 0;
+  }
+
+  p {
+    max-width: 400px;
+  }
+}
+
+.motionIndex {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  opacity: 0.55;
+}
+
+/* RESPONSIVE */
+
+@media screen and (max-width: 767px) {
+  .motionHeader {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    margin-bottom: 70px;
+  }
+
+  .motionIntro {
+    gap: 2rem;
+  }
+
+  .motionHeading h2 {
+    font-size: clamp(42px, 10vw, 64px);
+  }
+
+  .motionGrid {
+    gap: 5rem;
+  }
+
+  .motionItem,
+  .motionItem:nth-child(even) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2rem;
+
+    .motionMedia {
+      order: 0;
+    }
+  }
+}
+
+

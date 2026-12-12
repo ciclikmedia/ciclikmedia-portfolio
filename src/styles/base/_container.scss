@@ -5,9 +5,9 @@
 
   margin-inline: auto;
 
-  padding-inline: clamp(
-    24px,
-    3vw,
-    80px
-  );
+padding-inline: 5.4vw;
+
+@media (min-width: 1280px) {
+  padding-inline: 5.4rem;
+}
 }

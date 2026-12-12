@@ -19,7 +19,7 @@
 .responsive {
   display: flex;
   flex-direction: column;
-  gap: clamp(3rem, 5vw, 5rem);
+  gap: clamp(4rem, 6vw, 7rem);
   margin-top: clamp(6rem, 14vw, 14rem);
 }
 
@@ -471,6 +471,12 @@
     opacity: 0.65;
   }
 }
+.experienceSummary {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6rem, 8vw, 10rem);
+  width: 100%;
+}
 
 // ========================================
 // USER EXPERIENCE — FEATURES
@@ -595,7 +601,7 @@
 .experienceShowcase {
   display: flex;
   flex-direction: column;
-  gap: clamp(3rem, 8vw, 8rem);
+ gap: clamp(11rem, 15vw, 19rem);
   width: 100%;
 }
 

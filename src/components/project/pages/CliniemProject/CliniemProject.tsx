@@ -529,6 +529,7 @@ export default function CliniemProject({ project }: Props) {
 {/* Treatment discovery — 01 */}
 <div className={caseStudyStyles.experienceShowcase}>
 
+  {/* 01 — Treatment discovery */}
   <article className={caseStudyStyles.experienceStep}>
     <div className={caseStudyStyles.experienceStepImage}>
       <img
@@ -560,7 +561,7 @@ export default function CliniemProject({ project }: Props) {
     </div>
   </article>
 
-  {/* Structured content — 02 */}
+  {/* 02 — Structured content */}
   <article className={`${caseStudyStyles.experienceStep} ${caseStudyStyles.experienceStepReverse}`}>
     <div className={caseStudyStyles.experienceStepImage}>
       <img
@@ -591,104 +592,98 @@ export default function CliniemProject({ project }: Props) {
       </div>
     </div>
   </article>
-            {/* Navigation — 03 */}
-              <article
-                className={`${caseStudyStyles.experienceStep}`}
-              >
-                <div className={caseStudyStyles.experienceStepImage}>
-                  <img
-                    src="/images/projects/cliniem/cliniem-navigation-menu-4k.webp"
-                    alt="Cliniem expanded navigation menu showing clinic specialties and treatments"
-                  />
-                </div>
 
-                <div className={caseStudyStyles.experienceStepText}>
-                  <span className={caseStudyStyles.visualNumber}>
-                    03 / NAVIGATION &amp; INFORMATION ARCHITECTURE
-                  </span>
+  {/* 03 — Navigation */}
+  <article className={caseStudyStyles.experienceStep}>
+    <div className={caseStudyStyles.experienceStepImage}>
+      <img
+        src="/images/projects/cliniem/cliniem-navigation-menu-4k.webp"
+        alt="Cliniem expanded navigation menu showing clinic specialties and treatments"
+      />
+    </div>
 
-                  <h3>Explore with clarity.</h3>
+    <div className={caseStudyStyles.experienceStepText}>
+      <span className={caseStudyStyles.visualNumber}>
+        03 / NAVIGATION &amp; INFORMATION ARCHITECTURE
+      </span>
 
-                  <p>
-                    The navigation was structured around the clinic's
-                    specialties and treatment categories, creating a
-                    clear hierarchy that helps patients explore services
-                    and find relevant information more easily.
-                  </p>
+      <h3>Explore with clarity.</h3>
 
-                  <div className={caseStudyStyles.experienceStepDetails}>
-                    <span>01 / Organized specialties</span>
-                    <span>02 / Clear category hierarchy</span>
-                    <span>03 / Accessible treatment navigation</span>
-                  </div>
-                </div>
-              </article>
+      <p>
+        The navigation was structured around the clinic's
+        specialties and treatment categories, creating a
+        clear hierarchy that helps patients explore services
+        and find relevant information more easily.
+      </p>
 
-              </div>
+      <div className={caseStudyStyles.experienceStepDetails}>
+        <span>01 / Organized specialties</span>
+        <span>02 / Clear category hierarchy</span>
+        <span>03 / Accessible treatment navigation</span>
+      </div>
+    </div>
+  </article>
 
+  {/* 04 — Patient testimonials */}
+  <article className={`${caseStudyStyles.experienceStep} ${caseStudyStyles.experienceStepReverse}`}>
+    <div className={caseStudyStyles.experienceStepImage}>
+      <img
+        src="/images/projects/cliniem/cliniem-patient-reviews.webp"
+        alt="Cliniem patient reviews carousel with five-star testimonials"
+      />
+    </div>
 
-            {/* Patient reviews — Social proof */}
-            <div className={caseStudyStyles.experienceFeature}>
+    <div className={caseStudyStyles.experienceStepText}>
+      <span className={caseStudyStyles.visualNumber}>
+        04 / PATIENT TESTIMONIALS
+      </span>
 
-              <div className={caseStudyStyles.reviewsImage}>
-                <img
-                  src="/images/projects/cliniem/cliniem-patient-reviews.webp"
-                  alt="Cliniem patient reviews carousel with five-star testimonials"
-                />
-              </div>
+      <h3>Building trust through real experiences.</h3>
 
-              <div className={caseStudyStyles.reviewsText}>
+      <p>
+        Patient testimonials were integrated into the digital
+        experience to reinforce credibility, showcase patient
+        satisfaction and help visitors make more confident decisions.
+      </p>
 
-                <span className={caseStudyStyles.visualNumber}>
-                  04 / PATIENT EXPERIENCE / SOCIAL PROOF
-                </span>
+      <div className={caseStudyStyles.experienceStepDetails}>
+        <span>01 / Trust &amp; credibility</span>
+        <span>02 / Patient satisfaction</span>
+        <span>03 / Social proof</span>
+      </div>
+    </div>
+  </article>
 
-                <h3>Building trust through real experiences.</h3>
+</div>
 
-                <p>
-                  Patient testimonials were integrated into the digital
-                  experience to reinforce credibility, showcase patient
-                  satisfaction and help visitors make more confident decisions.
-                </p>
+{/* Experience details */}
+<div className={caseStudyStyles.experienceDetails}>
 
-                <div className={caseStudyStyles.reviewsPrinciples}>
-                  <span>01 / Trust &amp; credibility</span>
-                  <span>02 / Patient satisfaction</span>
-                  <span>03 / Social proof</span>
-                </div>
+  <div>
+    <h3>Information Architecture</h3>
+    <p>
+      A clearer content structure and organization
+      of the clinic's services.
+    </p>
+  </div>
 
-              </div>
+  <div>
+    <h3>Navigation</h3>
+    <p>
+      An intuitive navigation system designed
+      around the patient's needs.
+    </p>
+  </div>
 
-            </div>
+  <div>
+    <h3>Content Hierarchy</h3>
+    <p>
+      Clearer information and a consistent
+      presentation of treatments.
+    </p>
+  </div>
 
-            <div className={caseStudyStyles.experienceDetails}>
-
-              <div>
-                <h3>Information Architecture</h3>
-                <p>
-                  A clearer content structure and organization
-                  of the clinic's services.
-                </p>
-              </div>
-
-              <div>
-                <h3>Navigation</h3>
-                <p>
-                  An intuitive navigation system designed
-                  around the patient's needs.
-                </p>
-              </div>
-
-              <div>
-                <h3>Content Hierarchy</h3>
-                <p>
-                  Clearer information and a consistent
-                  presentation of treatments.
-                </p>
-              </div>
-
-            </div>
-
+</div>
           </div>
 
 
@@ -768,10 +763,6 @@ export default function CliniemProject({ project }: Props) {
 
       <div className={caseStudyStyles.developmentIntro}>
         <ProjectChapter number="03" title="Development" />
-
-        <span className={caseStudyStyles.developmentEyebrow}>
-          WORDPRESS / CUSTOM DEVELOPMENT
-        </span>
       </div>
 
       <div className={caseStudyStyles.developmentHeading}>
